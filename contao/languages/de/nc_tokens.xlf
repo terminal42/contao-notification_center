@@ -90,6 +90,22 @@
         <source>Comma-separated list of the subscribed newsletter channel IDs.</source>
         <target>Komma-getrennte Liste der IDs angemeldeten Newsletter-Kanäle.</target>
       </trans-unit>
+      <trans-unit id="nc_tokens.member_close_account.recipient_email">
+        <source>The member’s email address.</source>
+        <target>Die E-Mail-Adresse des Mitglieds.</target>
+      </trans-unit>
+      <trans-unit id="nc_tokens.member_close_account.close_account_mode">
+        <source>The account closure mode (close_deactivate or close_delete).</source>
+        <target>Der Modus der Kontoschliessung (close_deactivate oder close_delete).</target>
+      </trans-unit>
+      <trans-unit id="nc_tokens.member_close_account.member_*">
+        <source>Formatted member data, for example member_firstname.</source>
+        <target>Formatierte Mitgliedsdaten, zum Beispiel member_firstname.</target>
+      </trans-unit>
+      <trans-unit id="nc_tokens.member_close_account.member_raw_*">
+        <source>Raw member data, for example member_raw_firstname.</source>
+        <target>Unformatierte Mitgliedsdaten, zum Beispiel member_raw_firstname.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

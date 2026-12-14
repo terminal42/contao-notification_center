@@ -6,6 +6,7 @@ namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
 use Codefog\HasteBundle\FileUploadNormalizer;
 use Codefog\HasteBundle\Formatter;
+use Contao\CoreBundle\Event\CloseAccountEvent;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Terminal42\NotificationCenterBundle\Backend\AutoSuggester;
 use Terminal42\NotificationCenterBundle\BulkyItem\BulkyItemStorage;
@@ -19,6 +20,7 @@ use Terminal42\NotificationCenterBundle\EventListener\Backend\DataContainer\Mess
 use Terminal42\NotificationCenterBundle\EventListener\Backend\DataContainer\ModuleListener;
 use Terminal42\NotificationCenterBundle\EventListener\Backend\DataContainer\NotificationListener;
 use Terminal42\NotificationCenterBundle\EventListener\BulkyItemsTokenListener;
+use Terminal42\NotificationCenterBundle\EventListener\CloseAccountListener;
 use Terminal42\NotificationCenterBundle\EventListener\DbafsMetadataListener;
 use Terminal42\NotificationCenterBundle\EventListener\DisableDeliveryListener;
 use Terminal42\NotificationCenterBundle\EventListener\DoctrineSchemaListener;
@@ -107,6 +109,18 @@ return static function (ContainerConfigurator $container): void {
     $services->set(DisableDeliveryListener::class);
 
     $services->set(NotificationTypeForModuleListener::class);
+
+    // The Close account content element and its event were introduced in Contao 5.7
+    if (class_exists(CloseAccountEvent::class)) {
+        $services->set(CloseAccountListener::class)
+            ->args([
+                service(NotificationCenter::class),
+                service(Formatter::class),
+                service('monolog.logger.contao.error')->nullOnInvalid(),
+            ])
+        ;
+    }
+
     $services->set(ProcessFormDataListener::class)
         ->args([
             service(NotificationCenter::class),
