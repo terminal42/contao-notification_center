@@ -122,6 +122,7 @@ final class MailerAsynchronousReceiptUpdateListenerTest extends TestCase
             ->method('getOriginalMessage')
             ->willReturn($email)
         ;
+
         $event = new SentMessageEvent($sentMessage);
 
         $listener->onSentMessage($event);

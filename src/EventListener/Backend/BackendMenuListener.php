@@ -31,14 +31,18 @@ class BackendMenuListener
             return;
         }
 
-        $GLOBALS['TL_CSS'][] = trim($this->packages->getUrl(
-            'backend.css',
-            'terminal42_notification_center',
-        ), '/');
+        $GLOBALS['TL_CSS'][] = trim(
+            $this->packages->getUrl(
+                'backend.css',
+                'terminal42_notification_center',
+            ),
+            '/',
+        );
 
         // Moves the NC after "content" (or 1 if that does not exist)
         $targetPosition = array_search('content', array_keys($tree->getChildren()), true);
         $targetPosition = false === $targetPosition ? 1 : $targetPosition + 1;
+
         $manipulator = new MenuManipulator();
         $manipulator->moveToPosition($notificationCenter, $targetPosition);
     }

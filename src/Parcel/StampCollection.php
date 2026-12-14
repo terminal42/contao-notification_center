@@ -46,7 +46,6 @@ final class StampCollection
     public function with(StampInterface $stamp): self
     {
         $clone = clone $this;
-
         $clone->add($stamp);
 
         return $clone;

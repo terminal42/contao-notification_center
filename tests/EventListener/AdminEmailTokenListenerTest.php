@@ -106,7 +106,6 @@ final class AdminEmailTokenListenerTest extends ContaoTestCase
             ->method('isComplete')
             ->willReturn(true)
         ;
-
         $configAdapter
             ->method('get')
             ->willReturnMap([['adminEmail', $adminEmail]])

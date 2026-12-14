@@ -9,7 +9,7 @@ class Json
     /**
      * @param array<mixed> $data
      */
-    public static function utf8SafeEncode(array $data, int $flags = 0): string|false
+    public static function utf8SafeEncode(array $data, int $flags = 0): false|string
     {
         return json_encode(self::recursiveBase64Encode($data), $flags);
     }

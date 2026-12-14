@@ -18,6 +18,7 @@ final class BulkItemsStampTest extends TestCase
 
         $this->assertTrue($stamp->has('20230104/af86bc0e-55fd-4eac-886f-9f90eae9eeda'));
         $this->assertFalse($stamp->has('20221212/2b2562b5-149a-4e0a-b3fa-046080815993'));
+
         $this->assertSame(
             [
                 '20230104/af86bc0e-55fd-4eac-886f-9f90eae9eeda',
@@ -37,6 +38,7 @@ final class BulkItemsStampTest extends TestCase
         );
 
         $stamp = BulkyItemsStamp::fromArray($array);
+
         $this->assertSame(
             [
                 '20230104/af86bc0e-55fd-4eac-886f-9f90eae9eeda',

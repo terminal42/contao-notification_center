@@ -32,6 +32,7 @@ final class BulkyItemsTokenListenerTest extends TestCase
         ;
 
         $event = new GetTokenDefinitionsForNotificationTypeEvent($this->createStub(NotificationTypeInterface::class));
+
         $listener = new BulkyItemsTokenListener(
             $this->createStub(BulkyItemStorage::class),
             $tokenDefinitionFactory,
@@ -96,6 +97,7 @@ final class BulkyItemsTokenListenerTest extends TestCase
         $parcel = new Parcel(MessageConfig::fromArray([]));
         $parcel = $parcel->withStamp(new TokenCollectionStamp($tokenCollection));
         $parcel = $parcel->withStamp(new BulkyItemsStamp(['20221228/a10aed4d-abe1-498f-adfc-b2e54fbbcbde']));
+
         $event = new CreateParcelEvent($parcel);
 
         $listener = new BulkyItemsTokenListener(

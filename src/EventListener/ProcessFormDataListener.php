@@ -88,6 +88,7 @@ class ProcessFormDataListener
 
             $tokens['form_'.$k] = implode(',', $vouchers);
             $tokens['file_'.$k] = implode(',', $paths);
+
             $bulkyItemVouchers = array_merge($bulkyItemVouchers, $vouchers);
         }
 

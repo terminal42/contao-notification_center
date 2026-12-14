@@ -101,7 +101,6 @@ class MailerGateway extends AbstractGateway
         $languageConfig = $parcel->getStamp(LanguageConfigStamp::class)->languageConfig;
 
         $stamp = new EmailStamp();
-
         $stamp = $stamp->withTo($this->replaceTokensAndInsertTags($parcel, $languageConfig->getString('recipients')));
         $stamp = $stamp->withSubject($this->replaceTokensAndInsertTags($parcel, $languageConfig->getString('email_subject')));
 

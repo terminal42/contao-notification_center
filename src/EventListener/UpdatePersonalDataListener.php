@@ -83,6 +83,7 @@ class UpdatePersonalDataListener
 
             if ($tokens['member_'.$k] !== $tokens['member_old_'.$k]) {
                 $tokens['changed_'.$k] = true;
+
                 $changes[$k] = [
                     'before' => $tokens['member_old_'.$k],
                     'after' => $tokens['member_'.$k],

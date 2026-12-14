@@ -92,6 +92,7 @@ class ConfigLoader implements ResetInterface
             ;
         } else {
             $localeWithoutRegion = substr($locale, 0, 2);
+
             $query
                 ->andWhere('language = :locale OR language = :localeWithoutRegion OR fallback = :fallback')
                 ->orderBy('LENGTH(language) DESC, fallback') // First the exact match with region, then without region, then fallback

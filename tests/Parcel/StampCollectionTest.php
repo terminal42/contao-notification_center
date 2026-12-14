@@ -14,6 +14,7 @@ final class StampCollectionTest extends TestCase
     {
         $collection = new StampCollection();
         $collection1 = $collection->with(new LocaleStamp('de_CH'));
+
         $this->assertFalse($collection->has(LocaleStamp::class));
         $this->assertTrue($collection1->has(LocaleStamp::class));
     }
@@ -22,8 +23,8 @@ final class StampCollectionTest extends TestCase
     {
         $collection = new StampCollection();
         $collection = $collection->with(new LocaleStamp('de_CH'));
-
         $array = $collection->toArray();
+
         $collection = StampCollection::fromArray($array);
 
         $this->assertTrue($collection->has(LocaleStamp::class));

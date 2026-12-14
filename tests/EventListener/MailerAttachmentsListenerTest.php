@@ -24,6 +24,7 @@ final class MailerAttachmentsListenerTest extends TestCase
             ->expects($this->never())
             ->method('getHeaders')
         ;
+
         $listener = new MailerAttachmentsListener($this->createStub(BulkyItemStorage::class));
 
         $event = new MessageEvent($message, $this->createStub(Envelope::class), 'transport', true);
@@ -38,6 +39,7 @@ final class MailerAttachmentsListenerTest extends TestCase
             ->expects($this->never())
             ->method('getHeaders')
         ;
+
         $listener = new MailerAttachmentsListener($this->createStub(BulkyItemStorage::class));
 
         $event = new MessageEvent($message, $this->createStub(Envelope::class), 'transport', false); // not queued
@@ -65,9 +67,11 @@ final class MailerAttachmentsListenerTest extends TestCase
     public function testInvokeWithAttachmentsHeaderAddsAttachmentsAndRemovesHeader(): void
     {
         $email = new Email();
+
         $header = new BulkyItemStorageAttachmentsHeader(MailerAttachmentsListener::ATTACHMENTS_HEADER_NAME);
         $header->addAttachmentItem(new AttachmentHeaderItem('voucher-id-1'));
         $header->addAttachmentItem(new AttachmentHeaderItem('voucher-id-2', 'different-filename.jpg'));
+
         $email->getHeaders()->add($header);
 
         $bulkyItemStorage = $this->createMock(BulkyItemStorage::class);

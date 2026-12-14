@@ -14,14 +14,12 @@ use Terminal42\NotificationCenterBundle\NotificationCenter;
 return static function (ContainerConfigurator $container): void {
     $services = $container->services();
     $services->defaults()->autoconfigure();
-
     $services->set(LostPasswordController::class)
         ->args([
             service(NotificationCenter::class),
             service(Formatter::class),
         ])
     ;
-
     $services->set(RegistrationController::class)
         ->args([
             service(NotificationCenter::class),

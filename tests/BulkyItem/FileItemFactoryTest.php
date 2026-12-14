@@ -18,6 +18,7 @@ final class FileItemFactoryTest extends TestCase
     {
         $factory = new FileItemFactory(new MimeTypes());
         $item = $factory->createFromLocalPath(__DIR__.'/../Fixtures/name.jpg');
+
         $this->assertSame('name.jpg', $item->getName());
         $this->assertSame('image/jpeg', $item->getMimeType());
         $this->assertSame(333, $item->getSize());
@@ -27,6 +28,7 @@ final class FileItemFactoryTest extends TestCase
     public function testCreateFromVfsFilesystemItem(): void
     {
         $vfsCollection = $this->createVfsCollection();
+
         $vfs = $vfsCollection->get('files');
         $vfs->write('media/name.jpg', file_get_contents(__DIR__.'/../Fixtures/name.jpg'));
 
@@ -34,6 +36,7 @@ final class FileItemFactoryTest extends TestCase
 
         $factory = new FileItemFactory(new MimeTypes());
         $this->assertInstanceOf(FilesystemItem::class, $item);
+
         $item = $factory->createFromVfsFilesystemItem($item, $vfs);
         $this->assertSame('name.jpg', $item->getName());
         $this->assertSame('image/jpeg', $item->getMimeType());

@@ -14,31 +14,26 @@ use Terminal42\NotificationCenterBundle\Token\Definition\Factory\TokenDefinition
 return static function (ContainerConfigurator $container): void {
     $services = $container->services();
     $services->defaults()->autoconfigure();
-
     $services->set(FormGeneratorNotificationType::class)
         ->args([
             service(TokenDefinitionFactoryInterface::class),
         ])
     ;
-
     $services->set(LostPasswordNotificationType::class)
         ->args([
             service(TokenDefinitionFactoryInterface::class),
         ])
     ;
-
     $services->set(MemberActivationNotificationType::class)
         ->args([
             service(TokenDefinitionFactoryInterface::class),
         ])
     ;
-
     $services->set(MemberRegistrationNotificationType::class)
         ->args([
             service(TokenDefinitionFactoryInterface::class),
         ])
     ;
-
     $services->set(MemberPersonalDataNotificationType::class)
         ->args([
             service(TokenDefinitionFactoryInterface::class),

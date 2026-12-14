@@ -9,7 +9,6 @@ use Terminal42\NotificationCenterBundle\Gateway\MailerGateway;
 return static function (ContainerConfigurator $container): void {
     $services = $container->services();
     $services->defaults()->autoconfigure();
-
     $services->set(MailerGateway::class)
         ->args([
             service('contao.framework'),

@@ -47,11 +47,9 @@ class Terminal42NotificationCenterExtension extends Extension implements Configu
         $container->registerForAutoconfiguration(GatewayInterface::class)
             ->addTag(self::GATEWAY_TAG)
         ;
-
         $container->registerForAutoconfiguration(NotificationTypeInterface::class)
             ->addTag(self::TYPE_TAG)
         ;
-
         $container->registerForAutoconfiguration(TokenDefinitionFactoryInterface::class)
             ->addTag(self::TOKEN_DEFINITION_FACTORY_TAG)
         ;

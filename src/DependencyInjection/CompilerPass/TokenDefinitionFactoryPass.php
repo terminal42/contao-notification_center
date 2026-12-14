@@ -19,7 +19,6 @@ class TokenDefinitionFactoryPass implements CompilerPassInterface
         }
 
         $definition = $container->findDefinition(ChainTokenDefinitionFactory::class);
-
         $taggedServices = $container->findTaggedServiceIds(Terminal42NotificationCenterExtension::TOKEN_DEFINITION_FACTORY_TAG);
 
         foreach (array_keys($taggedServices) as $id) {

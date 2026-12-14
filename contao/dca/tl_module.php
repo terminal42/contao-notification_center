@@ -46,16 +46,19 @@ $GLOBALS['TL_DCA']['tl_module']['fields']['nc_notification'] = [
     'eval' => ['includeBlankOption' => true, 'submitOnChange' => true, 'chosen' => true, 'tl_class' => 'clr w50'],
     'sql' => ['type' => 'integer', 'default' => 0, 'unsigned' => true],
 ];
+
 $GLOBALS['TL_DCA']['tl_module']['fields']['nc_activation_notification'] = [
     'inputType' => 'select',
     'eval' => ['includeBlankOption' => true, 'chosen' => true, 'tl_class' => 'w50'],
     'sql' => ['type' => 'integer', 'default' => 0, 'unsigned' => true],
 ];
+
 $GLOBALS['TL_DCA']['tl_module']['fields']['nc_registration_auto_activate'] = [
     'inputType' => 'checkbox',
     'eval' => ['includeBlankOption' => true, 'submitOnChange' => true, 'chosen' => true, 'tl_class' => 'clr'],
     'sql' => ['type' => 'boolean', 'default' => true],
 ];
+
 $GLOBALS['TL_DCA']['tl_module']['fields']['nc_newsletter_activation_jumpTo'] = [
     'inputType' => 'pageTree',
     'foreignKey' => 'tl_page.title',
@@ -63,6 +66,7 @@ $GLOBALS['TL_DCA']['tl_module']['fields']['nc_newsletter_activation_jumpTo'] = [
     'eval' => ['fieldType' => 'radio'],
     'sql' => ['type' => 'integer', 'default' => 0, 'unsigned' => true],
 ];
+
 $GLOBALS['TL_DCA']['tl_module']['fields']['nc_lost_password_jumpTo'] = [
     'inputType' => 'pageTree',
     'foreignKey' => 'tl_page.title',

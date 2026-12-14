@@ -63,11 +63,16 @@ final class BulkItemStorageTest extends TestCase
                 $this->callback(
                     function (ExtraMetadata $meta) {
                         $this->assertArrayHasKey('storage_meta', $meta);
-                        $this->assertSame([
-                            'name' => 'foobar.png',
-                            'type' => 'image/png',
-                            'size' => 100,
-                        ], $meta->get('storage_meta')['item']);
+
+                        $this->assertSame(
+                            [
+                                'name' => 'foobar.png',
+                                'type' => 'image/png',
+                                'size' => 100,
+                            ],
+                            $meta->get('storage_meta')['item'],
+                        );
+
                         $this->assertSame(FileItem::class, $meta->get('storage_meta')['class']);
 
                         return true;
@@ -103,18 +108,24 @@ final class BulkItemStorageTest extends TestCase
             ->expects($this->once())
             ->method('get')
             ->with('a10aed4d-abe1-498f-adfc-b2e54fbbcbde')
-            ->willReturn(new FilesystemItem(true, 'foobar', null, null, null, new ExtraMetadata([
-                'storage_meta' => [
-                    'item' => [
-                        'name' => 'foobar.png',
-                        'type' => 'image/png',
-                        'size' => 100,
+            ->willReturn(new FilesystemItem(
+                true,
+                'foobar',
+                null,
+                null,
+                null,
+                new ExtraMetadata([
+                    'storage_meta' => [
+                        'item' => [
+                            'name' => 'foobar.png',
+                            'type' => 'image/png',
+                            'size' => 100,
+                        ],
+                        'class' => FileItem::class,
                     ],
-                    'class' => FileItem::class,
-                ],
-            ])))
+                ]),
+            ))
         ;
-
         $vfs
             ->expects($this->once())
             ->method('readStream')
@@ -127,6 +138,7 @@ final class BulkItemStorageTest extends TestCase
 
         $this->assertInstanceOf(FileItem::class, $item);
         $this->assertSame('i-am-a-png', stream_get_contents($item->getContents()));
+
         $this->assertSame(
             [
                 'name' => 'foobar.png',
@@ -151,7 +163,6 @@ final class BulkItemStorageTest extends TestCase
                 ]),
             )
         ;
-
         $vfs
             ->expects($this->once())
             ->method('deleteDirectory')
@@ -171,6 +182,7 @@ final class BulkItemStorageTest extends TestCase
     public function testGeneratePublicUri(int|null $ttl, int $retentionPeriodInDays, int $expectedTtl): void
     {
         $voucher = '20221228/a10aed4d-abe1-498f-adfc-b2e54fbbcbde';
+
         $router = $this->createMock(RouterInterface::class);
         $router
             ->expects($this->once())

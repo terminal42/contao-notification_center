@@ -52,6 +52,7 @@ final class MailerGatewayTest extends ContaoTestCase
         foreach ($mockFiles as $path => $contents) {
             $vfsCollection->get('files')->write($path, $contents);
         }
+
         $bulkyItemStorage = new BulkyItemStorage($vfsCollection->get('bulky_item'), $this->createStub(RouterInterface::class), $this->createStub(HttpFoundationUriSigner::class));
 
         $mailerAttachmentsListener = new MailerAttachmentsListener($bulkyItemStorage);
@@ -65,6 +66,7 @@ final class MailerGatewayTest extends ContaoTestCase
                     // Call our own listener to ensure the attachments are added (queued -> false)
                     $messageEvent = new MessageEvent($email, $this->createStub(Envelope::class), 'foobar', false);
                     $mailerAttachmentsListener($messageEvent);
+
                     $attachments = [];
 
                     foreach ($email->getAttachments() as $attachment) {
@@ -88,6 +90,7 @@ final class MailerGatewayTest extends ContaoTestCase
                     foreach ($expectedAttachmentsContentsAndPath as $content => $path) {
                         $expectedHtml = str_replace($path, 'cid:'.$attachments[$content], $expectedHtml);
                     }
+
                     $this->assertSame($email->getHtmlBody(), $expectedHtml);
                 },
             )
@@ -100,10 +103,12 @@ final class MailerGatewayTest extends ContaoTestCase
         $parcel = new Parcel(MessageConfig::fromArray([
             'email_template' => 'mail_default',
         ]));
+
         $parcel = $parcel->withStamp(new LanguageConfigStamp(LanguageConfig::fromArray([
             'recipients' => '##recipient_email##',
             'email_mode' => 'textAndHtml',
         ])));
+
         $parcel = $parcel->withStamp(new TokenCollectionStamp($tokenCollection));
 
         $gateway = new MailerGateway(
@@ -111,9 +116,11 @@ final class MailerGatewayTest extends ContaoTestCase
             $vfsCollection->get('files'),
             $mailer,
         );
+
         $container = new Container();
         $container->set(AbstractGateway::SERVICE_NAME_BULKY_ITEM_STORAGE, $bulkyItemStorage);
         $container->set(AbstractGateway::SERVICE_NAME_SIMPLE_TOKEN_PARSER, new SimpleTokenParser(new ExpressionLanguage()));
+
         $gateway->setContainer($container);
 
         $parcel = $gateway->sealParcel($parcel);

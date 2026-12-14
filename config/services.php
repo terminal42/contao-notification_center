@@ -26,7 +26,6 @@ use Terminal42\NotificationCenterBundle\Twig\NotificationCenterRuntime;
 return static function (ContainerConfigurator $container): void {
     $services = $container->services();
     $services->defaults()->autoconfigure();
-
     $services->set(AutoSuggester::class)
         ->args([
             service('assets.packages'),
@@ -34,7 +33,6 @@ return static function (ContainerConfigurator $container): void {
             service(TranslatorInterface::class),
         ])
     ;
-
     $services->set(DownloadBulkyItemController::class)
         ->args([
             service('uri_signer'),
@@ -42,13 +40,11 @@ return static function (ContainerConfigurator $container): void {
         ])
         ->public()
     ;
-
     $services->set(GatewayRegistry::class)
         ->args([
             tagged_iterator(Terminal42NotificationCenterExtension::GATEWAY_TAG),
         ])
     ;
-
     $services->set(NotificationTypeRegistry::class)
         ->args([
             tagged_iterator(Terminal42NotificationCenterExtension::TYPE_TAG),
@@ -58,14 +54,12 @@ return static function (ContainerConfigurator $container): void {
     $services->set(ChainTokenDefinitionFactory::class);
     $services->set(CoreTokenDefinitionFactory::class);
     $services->alias(TokenDefinitionFactoryInterface::class, ChainTokenDefinitionFactory::class);
-
     $services->set(ConfigLoader::class)
         ->args([
             service('database_connection'),
         ])
         ->tag('kernel.event_listener', ['event' => 'kernel.reset', 'method' => 'reset'])
     ;
-
     $services->set(BulkyItemStorage::class)
         ->args([
             service('contao.filesystem.virtual.'.Terminal42NotificationCenterExtension::BULKY_ITEMS_VFS_NAME),
@@ -73,13 +67,11 @@ return static function (ContainerConfigurator $container): void {
             service('uri_signer'),
         ])
     ;
-
     $services->set(FileItemFactory::class)
         ->args([
             service('mime_types')->nullOnInvalid(),
         ])
     ;
-
     $services->set(PruneBulkyItemStorageCron::class)
         ->args([
             service(BulkyItemStorage::class),
@@ -93,7 +85,6 @@ return static function (ContainerConfigurator $container): void {
             service(BulkyItemStorage::class),
         ])
     ;
-
     $services->set(NotificationCenter::class)
         ->args([
             service('database_connection'),

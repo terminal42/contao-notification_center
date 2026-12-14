@@ -19,6 +19,7 @@ class AbstractGatewayPass implements CompilerPassInterface
     public function process(ContainerBuilder $container): void
     {
         $taggedServices = $container->findTaggedServiceIds(Terminal42NotificationCenterExtension::GATEWAY_TAG);
+
         $locateableServices = [
             AbstractGateway::SERVICE_NAME_NOTIFICATION_CENTER => new Reference(NotificationCenter::class),
             AbstractGateway::SERVICE_NAME_BULKY_ITEM_STORAGE => new Reference(BulkyItemStorage::class),

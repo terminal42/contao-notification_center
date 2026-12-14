@@ -19,6 +19,7 @@ final class ParcelTest extends TestCase
         $this->assertSame('bar', $parcel->getMessageConfig()->get('foo'));
 
         $this->assertFalse($parcel->isSealed());
+
         $parcel = $parcel->seal();
         $this->assertTrue($parcel->isSealed());
     }
@@ -28,8 +29,8 @@ final class ParcelTest extends TestCase
         $parcel = new Parcel(MessageConfig::fromArray(['foo' => 'bar']));
         $parcel = $parcel->withStamp(new LocaleStamp('de_CH'));
         $sealed = $parcel->seal();
-
         $parcel = $parcel->withStamp(new BulkyItemsStamp(['20221228/a10aed4d-abe1-498f-adfc-b2e54fbbcbde']));
+
         $sealed = $sealed->withStamp(new BulkyItemsStamp(['20221228/a10aed4d-abe1-498f-adfc-b2e54fbbcbde']));
 
         // Both should have both stamps
@@ -55,10 +56,11 @@ final class ParcelTest extends TestCase
     {
         $parcel = new Parcel(MessageConfig::fromArray(['foo' => 'bar']));
         $parcel = $parcel->withStamp(new LocaleStamp('de_CH'));
+
         $sealed = $parcel->seal();
         $sealed = $sealed->withStamp(new BulkyItemsStamp(['20221228/a10aed4d-abe1-498f-adfc-b2e54fbbcbde']));
-
         $serialized = $sealed->serialize();
+
         $parcel = Parcel::fromSerialized($serialized);
 
         $this->assertTrue($parcel->hasStamp(LocaleStamp::class));

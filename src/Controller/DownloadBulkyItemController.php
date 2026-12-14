@@ -39,17 +39,21 @@ class DownloadBulkyItemController
                     echo fread($stream, 8192); // Read in chunks of 8 KB
                     flush();
                 }
+
                 fclose($stream);
             },
         );
 
         $response->headers->set('Content-Type', 'application/octet-stream');
         $response->headers->set('Cache-Control', 'no-cache, no-store, must-revalidate');
-        $response->headers->set('Content-Disposition', HeaderUtils::makeDisposition(
-            HeaderUtils::DISPOSITION_ATTACHMENT,
-            $bulkyItem->getName(),
-            (new UnicodeString($bulkyItem->getName()))->ascii()->toString(),
-        ));
+        $response->headers->set(
+            'Content-Disposition',
+            HeaderUtils::makeDisposition(
+                HeaderUtils::DISPOSITION_ATTACHMENT,
+                $bulkyItem->getName(),
+                (new UnicodeString($bulkyItem->getName()))->ascii()->toString(),
+            ),
+        );
 
         return $response;
     }

@@ -43,7 +43,6 @@ class AdminEmailTokenListener
         }
 
         $email = $this->getEmailFromPage();
-
         $email ??= $this->getEmailFromConfig();
 
         if (null === $email) {

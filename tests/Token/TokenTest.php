@@ -91,7 +91,7 @@ final class TokenTest extends TestCase
         ];
 
         yield [
-            new class() {
+            new class {
                 public function __toString(): string
                 {
                     return 'test';
@@ -101,7 +101,7 @@ final class TokenTest extends TestCase
         ];
 
         yield [
-            new class() {},
+            new class {},
             '',
         ];
     }

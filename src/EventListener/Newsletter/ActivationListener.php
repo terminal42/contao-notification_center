@@ -59,6 +59,7 @@ class ActivationListener
         $channelModels = $this->contaoFramework->getAdapter(NewsletterChannelModel::class)
             ->findByIds($channelIds)
         ;
+
         $channelTitles = $channelModels ? $channelModels->fetchEach('title') : [];
 
         // Prepare the simple tokens

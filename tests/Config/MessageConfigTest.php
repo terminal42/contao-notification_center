@@ -24,6 +24,7 @@ final class MessageConfigTest extends TestCase
             ],
             $config->all(),
         );
+
         $this->assertNull($config->get('foo'));
     }
 }

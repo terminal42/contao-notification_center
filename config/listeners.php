@@ -38,20 +38,17 @@ use Terminal42\NotificationCenterBundle\Token\Definition\Factory\TokenDefinition
 return static function (ContainerConfigurator $container): void {
     $services = $container->services();
     $services->defaults()->autoconfigure();
-
     $services->set(FormListener::class)
         ->args([
             service(NotificationCenter::class),
         ])
     ;
-
     $services->set(GatewayListener::class)
         ->args([
             service(GatewayRegistry::class),
             service('contao.mailer.available_transports'),
         ])
     ;
-
     $services->set(LanguageListener::class)
         ->args([
             service(AutoSuggester::class),
@@ -62,7 +59,6 @@ return static function (ContainerConfigurator $container): void {
             service('request_stack'),
         ])
     ;
-
     $services->set(MessageListener::class)
         ->args([
             service(AutoSuggester::class),
@@ -74,7 +70,6 @@ return static function (ContainerConfigurator $container): void {
             service('contao.intl.locales'),
         ])
     ;
-
     $services->set(ModuleListener::class)
         ->args([
             service(ConfigLoader::class),
@@ -82,7 +77,6 @@ return static function (ContainerConfigurator $container): void {
             service(NotificationCenter::class),
         ])
     ;
-
     $services->set(NotificationListener::class)
         ->args([
             service(NotificationTypeRegistry::class),
@@ -95,7 +89,6 @@ return static function (ContainerConfigurator $container): void {
             service('assets.packages'),
         ])
     ;
-
     $services->set(AdminEmailTokenListener::class)
         ->args([
             service('request_stack'),
@@ -103,7 +96,6 @@ return static function (ContainerConfigurator $container): void {
             service('contao.framework'),
         ])
     ;
-
     $services->set(BulkyItemsTokenListener::class)
         ->args([
             service(BulkyItemStorage::class),
@@ -122,7 +114,6 @@ return static function (ContainerConfigurator $container): void {
             service(ConfigLoader::class),
         ])
     ;
-
     $services->set(RegistrationListener::class)
         ->args([
             service(NotificationCenter::class),
@@ -130,7 +121,6 @@ return static function (ContainerConfigurator $container): void {
             service(Formatter::class),
         ])
     ;
-
     $services->set(UpdatePersonalDataListener::class)
         ->args([
             service(NotificationCenter::class),
@@ -141,7 +131,6 @@ return static function (ContainerConfigurator $container): void {
             service('twig'),
         ])
     ;
-
     $services->set(DoctrineSchemaListener::class)
         ->tag('doctrine.event_listener', ['event' => 'postGenerateSchema'])
     ;
@@ -152,13 +141,11 @@ return static function (ContainerConfigurator $container): void {
             service('monolog.logger.contao.error')->nullOnInvalid(),
         ])
     ;
-
     $services->set(MailerAttachmentsListener::class)
         ->args([
             service(BulkyItemStorage::class),
         ])
     ;
-
     $services->set(MailerAsynchronousReceiptUpdateListener::class)
         ->args([
             service(NotificationCenter::class),
