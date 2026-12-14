@@ -8,6 +8,6 @@
 
 {% if format is same as 'text' %}
     {% for voucher, file in files %}
-    - [{{ file.name }} ({{ file.size|format_bytes }})]({{ notification_center_file_url(voucher) }})
+    - [{{ file.name }} ({{ file.size|format_bytes }})]({{ notification_center_file_url(voucher)|raw }})
     {% endfor %}
 {% endif %}
