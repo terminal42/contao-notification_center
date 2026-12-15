@@ -102,6 +102,10 @@
         <source>Contao member personal data</source>
         <target>Mitglied: Persönliche Daten</target>
       </trans-unit>
+      <trans-unit id="tl_nc_notification.type.member_close_account.0">
+        <source>Contao member account closure</source>
+        <target>Mitglied: Kontoschliessung</target>
+      </trans-unit>
       <trans-unit id="tl_nc_notification.type.newsletter_subscribe.0">
         <source>Contao newsletter subscribed</source>
         <target>Newsletter abonniert</target>
